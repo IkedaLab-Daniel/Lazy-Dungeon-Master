@@ -1,0 +1,7 @@
+# Virtual environments
+.env/
+.venv/
+venv/
+env/
+ENV/
+venv*/
