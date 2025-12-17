@@ -56,3 +56,19 @@ def setup_knowledge_base():
 
 # > init retriever
 retriever = setup_knowledge_base()
+
+# ==========================================
+# 2. DEFINE TOOLS
+# ==========================================
+
+def search_monster_stats(query: str) -> str:
+    """Useful for finding stats like HP, AC, and attacks for monsters.
+    Input: The name of the monster (e.g., 'Goblin stats')."""
+    try:
+        results = retriever.invoke(query)
+        if results:
+            return "\n".join([doc.page_content for doc in results])
+        return "No entry found in the Monster Manual."
+    except Exception as e:
+        return f"Error searching manual: {str(e)}"
+    
