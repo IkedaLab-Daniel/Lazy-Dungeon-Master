@@ -93,3 +93,16 @@ def roll_dice(dice_string: str) -> str:
         return f"Rolled {dice_string}: {rolls} -> Total: {total}"
     except Exception as e:
         return f"Error rolling dice: {str(e)}"
+    
+tools = [
+    Tool(
+        name="search_monster_stats",
+        func=search_monster_stats,
+        description="Look up monster stats (HP, AC, Attacks). Always check this before combat."
+    ),
+    Tool(
+        name="roll_dice",
+        func=roll_dice,
+        description="Roll dice for attacks or damage. Input: '1d20', '2d6', etc."
+    )
+]
