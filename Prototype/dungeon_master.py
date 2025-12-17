@@ -72,3 +72,24 @@ def search_monster_stats(query: str) -> str:
     except Exception as e:
         return f"Error searching manual: {str(e)}"
     
+def roll_dice(dice_string: str) -> str:
+    """Rolls dice in 'NdS' format (e.g., '1d20', '2d6').
+    Use this for attack rolls, damage rolls, or skill checks.
+    """
+    try:
+        # Clean input (remove spaces/quotes)
+        dice_string = dice_string.strip().replace("'", "").replace('"', "")
+        
+        if "d" not in dice_string:
+            return "Error: Use format 'NdS' (e.g. 1d20)"
+            
+        num_str, sides_str = dice_string.split("d")
+        num = int(num_str) if num_str else 1
+        sides = int(sides_str)
+        
+        rolls = [random.randint(1, sides) for _ in range(num)]
+        total = sum(rolls)
+        
+        return f"Rolled {dice_string}: {rolls} -> Total: {total}"
+    except Exception as e:
+        return f"Error rolling dice: {str(e)}"
