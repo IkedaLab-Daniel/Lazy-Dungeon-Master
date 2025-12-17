@@ -153,3 +153,41 @@ agent_executor = AgentExecutor(
     verbose=True, # Set to True to see the "Thinking" process
     handle_parsing_errors=True
 )
+
+# ==========================================
+# 4. GAME LOOP
+# ==========================================
+
+def start_game():
+    print("\n⚔️  WELCOME TO THE CLI DUNGEON  ⚔️")
+    print("Type 'quit' to exit.")
+    print("-" * 40)
+    print("DM: You enter a dark, cold dungeon room. You see a green creature crunching on a bone.")
+    
+    history = ""
+    
+    while True:
+        try:
+            user_input = input("\n👤 YOU: ")
+            if user_input.lower() in ["quit", "exit"]:
+                print("DM: The adventure ends... for now.")
+                break
+            
+            # Context for the agent (simple memory hack)
+            query = f"Current Scene: You face a Goblin. History: {history[-200:]}. User Action: {user_input}"
+            
+            result = agent_executor.invoke({"input": query})
+            output = result['output']
+            
+            print(f"\n🎲 DM: {output}")
+            
+            # Add to history
+            history += f" User: {user_input} DM: {output}"
+            
+        except KeyboardInterrupt:
+            break
+        except Exception as e:
+            print(f"Error: {e}")
+
+if __name__ == "__main__":
+    start_game()
