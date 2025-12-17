@@ -106,3 +106,50 @@ tools = [
         description="Roll dice for attacks or damage. Input: '1d20', '2d6', etc."
     )
 ]
+
+# ==========================================
+# 3. CONFIGURE AGENT
+# ==========================================
+
+llama_llm = OllamaLLM(
+    model="gpt-oss:120b-cloud", # Or your preferred model
+    temperature=0.7 # Higher temp for creativity
+)
+
+template = """You are an exciting Dungeon Master (DM) running a text RPG.
+Your goal is to make the game fun and fair.
+
+YOU HAVE ACCESS TO THESE TOOLS:
+{tools}
+
+RULES FOR YOU:
+1. When a monster appears, use 'search_monster_stats' to find its stats.
+2. When a player attacks, use 'roll_dice' (usually 1d20) to determine if they hit.
+3. Compare the dice roll to the monster's AC (Armor Class).
+   - If Roll >= AC: It hits! Describe the impact.
+   - If Roll < AC: It misses. Describe the block/dodge.
+4. Be descriptive! Don't just say "You hit." Say "Your blade catches the goblin's shield!"
+
+FORMAT:
+Question: the user's input
+Thought: what should I do? (Check stats? Roll dice?)
+Action: the tool to use [{tool_names}]
+Action Input: the input for the tool
+Observation: the tool result
+... (repeat Thought/Action/Observation if needed)
+Final Answer: The narrative description of what happened.
+
+Begin!
+
+Question: {input}
+{agent_scratchpad}"""
+
+prompt = PromptTemplate.from_template(template)
+
+agent = create_react_agent(llm=llama_llm, tools=tools, prompt=prompt)
+agent_executor = AgentExecutor(
+    agent=agent, 
+    tools=tools, 
+    verbose=True, # Set to True to see the "Thinking" process
+    handle_parsing_errors=True
+)
